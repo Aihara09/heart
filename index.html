@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch the Heart ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff6f91,#ffb6c1);
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+
+h1{
+    color:white;
+    margin-top:20px;
+}
+
+#score{
+    color:white;
+    font-size:25px;
+}
+
+#heart{
+    position:absolute;
+    font-size:60px;
+    cursor:pointer;
+    user-select:none;
+    transition:0.2s;
+}
+
+#heart:hover{
+    transform:scale(1.2);
+}
+
+#letter{
+    width:70%;
+    margin:120px auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+    font-size:20px;
+    color:#444;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Catch the Heart ❤️</h1>
+
+<p id="score">Hearts Collected: 0</p>
+
+<div id="heart">❤️</div>
+
+<div id="letter"></div>
+
+<script>
+
+let score = 0;
+
+const letters = [
+`💌 Dear Love,<br><br>
+You make every day brighter with your smile. ❤️`,
+
+`🌹 Every heartbeat reminds me how special you are.
+Thank you for being wonderful. 💕`,
+
+`💖 I hope your dreams come true because you deserve happiness every single day.`,
+
+`✨ You are one of the best things that ever happened.
+Never forget how amazing you are!`,
+
+`🥰 Every click brings another reason to smile.
+Have a beautiful day! ❤️`,
+
+`💕 No matter where life takes us,
+kindness and love will always shine.`,
+
+`Hi, my love. I just wanted to remind you that you are one of the best things that has ever happened to me. Every day feels brighter because you're in my life.
+Thank you for always making me smile. Your kindness, laughter, and caring heart make every moment with you unforgettable. I appreciate you more than words can say.`,
+
+`No matter how busy life gets, you will always have a special place in my heart. You inspire me to become a better person every single day.
+Whenever I think of you, I can't help but smile. Your love gives me strength, comfort, and happiness. I hope you always know how deeply you are loved.`,
+
+`If I had one wish, it would be to spend countless more moments with you—sharing laughter, dreams, and memories that will last forever.`
+];
+
+const heart = document.getElementById("heart");
+
+function moveHeart(){
+    heart.style.left = Math.random() * (window.innerWidth - 80) + "px";
+    heart.style.top = 120 + Math.random() * (window.innerHeight - 220) + "px";
+}
+
+heart.onclick = function(){
+
+    score++;
+
+    document.getElementById("score").innerHTML =
+    "Hearts Collected: " + score;
+
+    const random = Math.floor(Math.random()*letters.length);
+
+    document.getElementById("letter").style.display="block";
+
+    document.getElementById("letter").innerHTML=letters[random];
+
+    moveHeart();
+}
+
+moveHeart();
+
+</script>
+
+</body>
+</html>
